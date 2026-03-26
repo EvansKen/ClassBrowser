@@ -1,0 +1,68 @@
+﻿<Page
+    x:Class="ClassBrowser.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ClassBrowser"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <CommandBar Grid.Row="0"
+                    Name="commandbar"
+                    Background="LightGray">
+
+            <CommandBar.PrimaryCommands>
+                <AppBarButton x:Name="addbtn" Icon="Add" 
+                              Label="Add Tab" Click="addbtn_Click"/>
+                <AppBarButton x:Name="backbtn" Icon="Back"
+                              Label="Previous Page" Click="backbtn_Click"/>
+                <AppBarButton x:Name="forwardbtn" Icon="Forward"
+                              Label="Next Page" Click="forwardbtn_Click"/>
+                <AppBarButton Icon="OpenPane"
+                              Label="Tab Preview">
+                    <AppBarButton.Flyout>
+                        <Flyout Placement="Left">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                                <StackPanel Orientation="Horizontal"
+                                            Name="Thumbnail">
+                                    
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Flyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
+            </CommandBar.PrimaryCommands>
+
+            <CommandBar.Content>
+                <TextBlock Text="Personal Browser"
+                           FontSize="25"
+                           Margin="5,3,5,5"/>
+            </CommandBar.Content>
+
+        </CommandBar>
+
+        <Pivot Grid.Row="1" Name="MainTab">
+            <PivotItem>
+                <PivotItem.Header>
+                    <StackPanel x:Name="stp"
+                        Orientation="Horizontal">
+                        <TextBlock Name="headertxt"
+                            Text="Tab 1" Margin="0,0,10,0"/>
+                        <Button Name="closebtn1" Content="✕" Click="closebtn1_Click"/>
+                    </StackPanel>
+                </PivotItem.Header>
+                <WebView Source="https://www.google.com"/>
+            </PivotItem>
+            
+        </Pivot>
+        
+    </Grid>
+</Page>
